@@ -68,7 +68,7 @@ public class TaskServiceImpl implements TaskService {
 	    
 	    @Override
 	    public void delete(Long id) {
-	        if (!repo.existsById(id)) throw new IllegalArgumentException("Task not found: " + id);
+	        if (!repo.existsById(id)) throw new TaskNotFoundException( id);
 	        repo.deleteById(id);
 	    }
 }
