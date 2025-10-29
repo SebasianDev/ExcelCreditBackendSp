@@ -1,6 +1,7 @@
 package com.example.excelTask.service;
 import com.example.excelTask.domain.Task;
 import com.example.excelTask.domain.TaskStatus;
+import com.example.excelTask.domain.exception.TaskNotFoundException;
 import com.example.excelTask.repository.TaskRepository;
 import com.example.excelTask.web.dto.TaskRequest;
 import com.example.excelTask.web.dto.TaskResponse;
@@ -34,7 +35,7 @@ public class TaskServiceImplTest {
 	  void getById_notFound_throws() {
 	    when(repo.findById(99L)).thenReturn(Optional.empty());
 	    assertThatThrownBy(() -> service.getById(99L))
-	      .isInstanceOf(IllegalArgumentException.class)
+	      .isInstanceOf(TaskNotFoundException.class)
 	      .hasMessageContaining("Task not found");
 	  }
 

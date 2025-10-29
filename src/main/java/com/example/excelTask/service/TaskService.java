@@ -9,5 +9,6 @@ public interface TaskService {
     TaskResponse getById(Long id);
     List<TaskResponse> list(TaskStatus status);
     TaskResponse update(Long id, TaskRequest request);
+    TaskResponse complete(Long id);
     void delete(Long id);
 }

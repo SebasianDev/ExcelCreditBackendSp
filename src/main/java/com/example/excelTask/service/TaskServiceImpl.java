@@ -1,6 +1,8 @@
 package com.example.excelTask.service;
 import com.example.excelTask.domain.Task;
 import com.example.excelTask.domain.TaskStatus;
+import com.example.excelTask.domain.exception.TaskAlreadyDoneException;
+import com.example.excelTask.domain.exception.TaskNotFoundException;
 import com.example.excelTask.repository.TaskRepository;
 import com.example.excelTask.web.dto.TaskRequest;
 import com.example.excelTask.web.dto.TaskResponse;
@@ -31,7 +33,7 @@ public class TaskServiceImpl implements TaskService {
 	    @Transactional(readOnly = true)
 	    public TaskResponse getById(Long id) {
 	        Task t = repo.findById(id)
-	            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + id));
+	            .orElseThrow(() -> new TaskNotFoundException(id));
 	        return mapper.toResponse(t);
 	    }
 
@@ -45,11 +47,25 @@ public class TaskServiceImpl implements TaskService {
 	    @Override
 	    public TaskResponse update(Long id, TaskRequest request) {
 	        Task t = repo.findById(id)
-	            .orElseThrow(() -> new IllegalArgumentException("Task not found: " + id));
-	        mapper.updateEntity(t, request);
+	            .orElseThrow(() -> new TaskNotFoundException(id));
+     mapper.updateEntity(t, request);
 	        return mapper.toResponse(t);
 	    }
 
+	    @Override
+	    public TaskResponse complete(Long id) {
+	    	  Task t = repo.findById(id)
+	  	            .orElseThrow(() -> new TaskNotFoundException( id));
+	  	   
+	  	      if(t.getStatus()==TaskStatus.DONE) {
+	  	    	  throw new TaskAlreadyDoneException(id);
+	  	      }
+	  	    t.setStatus(TaskStatus.DONE);
+	  	      repo.save(t);
+	  	        return mapper.toResponse(t);
+	    }
+	    
+	    
 	    @Override
 	    public void delete(Long id) {
 	        if (!repo.existsById(id)) throw new IllegalArgumentException("Task not found: " + id);

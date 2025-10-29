@@ -35,9 +35,9 @@ public class TaskController {
 	        return service.list(status);
 	    }
 
-	    @PutMapping("/{id}")
-	    public TaskResponse update(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
-	        return service.update(id, request);
+	    @PutMapping("/{id}/complete")
+	    public TaskResponse update(@PathVariable Long id) {
+	        return service.complete(id);
 	    }
 
 	    @DeleteMapping("/{id}")
